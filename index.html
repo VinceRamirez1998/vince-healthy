@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FOOD & HABITS</title>
+<meta name="theme-color" content="#0f172a">
+<style>
+  /* ===== Base / Mobile-first ===== */
+  :root{
+    --bg:#0f172a;        /* slate-900 */
+    --panel:#111827;     /* gray-900 */
+    --ink:#e5e7eb;       /* gray-200 */
+    --muted:#a3a3a3;
+    --line:#1f2937;
+    --ok:#22c55e;
+    --warn:#ef4444;
+    --brand:#38bdf8;
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg:#f8fafc;
+      --panel:#ffffff;
+      --ink:#0f172a;
+      --muted:#6b7280;
+      --line:#e5e7eb;
+      --brand:#0284c7;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    font-size: clamp(16px, 3.8vw, 18px); /* legible on phones */
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* Header */
+  header{
+    padding:20px 16px 8px;
+  }
+  .title{
+    margin:0;
+    font-weight:800;
+    letter-spacing:.2px;
+    font-size:clamp(22px, 6vw, 28px);
+  }
+  .sub{color:var(--muted); font-size:.9em; margin-top:6px}
+
+  /* Content */
+  main{
+    max-width:920px;
+    margin:0 auto;
+    padding:12px 14px 92px; /* bottom space for tabbar */
+  }
+
+  /* Cards */
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:14px;
+    margin:10px 0;
+    box-shadow: 0 4px 14px rgba(0,0,0,.06);
+  }
+  .card h2, .card h3{margin:.1em 0 .4em; font-size:1.05em}
+  .ok{color:var(--ok); font-weight:700}
+  .bad{color:var(--warn); font-weight:700}
+  .tip{border-left:3px solid var(--brand); padding-left:10px}
+
+  /* Lists large tap targets */
+  ul{padding-left:22px; margin:.2em 0}
+  li{margin:.55em 0;}
+
+  /* Bottom Tabbar for thumb reach */
+  .tabbar{
+    position:fixed;
+    bottom:0; left:0; right:0;
+    display:flex; gap:10px; justify-content:space-around;
+    background:var(--panel);
+    border-top:1px solid var(--line);
+    padding:10px 12px env(safe-area-inset-bottom);
+    z-index:20;
+  }
+  .tabbtn{
+    flex:1;
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    padding:14px 10px;
+    border-radius:14px;
+    border:1px solid var(--line);
+    background:transparent;
+    color:var(--ink);
+    font-weight:700;
+    font-size:1.02em;
+    letter-spacing:.2px;
+  }
+  .tabbtn[aria-selected="true"]{
+    background:linear-gradient(135deg, var(--brand), var(--ok));
+    color:#06121f;
+    border-color:transparent;
+  }
+  .tabbtn svg{width:22px; height:22px}
+
+  /* Pages */
+  .page{display:none; animation:fade .25s ease}
+  .page.active{display:block}
+  @keyframes fade{from{opacity:.7; transform:translateY(4px)} to{opacity:1; transform:none}}
+
+  /* Accordions (native details/summary, better for mobile) */
+  details{
+    border:1px dashed var(--line);
+    border-radius:12px;
+    padding:10px 12px;
+    margin:10px 0;
+    background: color-mix(in oklab, var(--panel) 92%, transparent);
+  }
+  summary{
+    cursor:pointer;
+    list-style:none;
+    font-weight:800;
+    display:flex; align-items:center; gap:10px;
+  }
+  summary::-webkit-details-marker{display:none}
+  .badge{font-size:.8em; padding:.15em .5em; border-radius:999px; border:1px solid var(--line); color:var(--muted)}
+
+  /* Larger screens: use grid */
+  @media (min-width: 820px){
+    .grid{
+      display:grid; grid-template-columns:1fr 1fr; gap:14px;
+    }
+  }
+
+  /* Helpers */
+  .kpi{
+    display:grid; grid-template-columns: repeat(2, 1fr);
+    gap:8px; margin-top:6px;
+  }
+  .kpi .it{border:1px solid var(--line); border-radius:12px; padding:10px; text-align:center}
+  .kpi b{display:block; font-size:.85em; color:var(--muted)}
+  .kpi span{font-weight:800}
+  .note{font-size:.86em; color:var(--muted)}
+
+  footer{color:var(--muted); font-size:.85em; text-align:center; padding:18px 12px 98px}
+</style>
+</head>
+<body>
+  <header>
+    <h1 class="title">Food & Habits Guide</h1>
+    <p class="sub">Base sa labs: mataas ang <b>Uric Acid (9.1)</b>, medyo mataas ang <b>Triglycerides (162)</b> at <b>Total Cholesterol (201)</b>, at mataas ang <b>Creatinine (1.58)</b>.</p>
+  </header>
+
+  <main>
+    <!-- FOOD PAGE -->
+    <section id="food" class="page active">
+      <div class="card tip"><strong>Goal:</strong> Pababain ang uric acid at triglycerides habang inaalagaan ang kidneys.</div>
+
+      <details open class="card">
+        <summary><span class="bad">Bawal / Limitahan</span> <span class="badge">tap to open</span></summary>
+        <ul>
+          <li><b>Purine-high</b>: laman loob (atay, balunbalunan), red meat nang madalas, isdang maalat na de-lata (dilis/anchovies, sardines, mackerel).</li>
+          <li><b>Shellfish</b>: hipon, alimango/roe, tahong, talaba.</li>
+          <li><b>Alak</b> lalo na beer at hard drinks.</li>
+          <li><b>Matatamis</b>: softdrinks/juice na may HFCS, milk tea na maraming sugar, pastries/candy.</li>
+          <li><b>Refined carbs at prito</b>: puting tinapay, instant noodles, fries, chichirya; iwas trans fats at sobrang mantika.</li>
+          <li><b>Excess supplements</b>: iwas muna sa creatine; huwag sobra ang serving ng karne.</li>
+          <li><b>Maalat</b>: limit asin/seasoning (bagoong, soy sauce) para sa kidneys at BP.</li>
+        </ul>
+      </details>
+
+      <details class="card">
+        <summary><span class="ok">Puwedeng Kainin</span> <span class="badge">healthy choices</span></summary>
+        <ul>
+          <li><b>Gulay</b> karamihan ok (ampalaya, pechay, kangkong, okra, talbos). Limit lang spinach/asparagus kung may gout flare.</li>
+          <li><b>Prutas</b> araw-araw: saging, mansanas, peras, berries, pakwan (1–2 piraso lang per kain).</li>
+          <li><b>Lean protein</b>: isda na hindi de-lata, manok walang balat, tokwa, itlog (katamtaman).</li>
+          <li><b>Whole grains</b>: brown rice, oatmeal, whole-wheat tinapay.</li>
+          <li><b>Good fats</b>: abokado, mani/cashew/almond (katamtaman), olive/canola oil.</li>
+          <li><b>Low-fat dairy</b>: gatas at yogurt—nakakatulong sa uric acid.</li>
+        </ul>
+      </details>
+
+      <details class="card">
+        <summary><strong>Sample Meal Guide (1 Araw)</strong></summary>
+        <ul>
+          <li><b>Almusal:</b> Oatmeal + saging; 1 pinakuluang itlog; kape/tsaa na kaunti o walang asukal.</li>
+          <li><b>Tanghali:</b> Steam/inihaw na isda o chicken breast + 1 tasa brown rice + gulay (pinakbet/ensalada).</li>
+          <li><b>Meryenda:</b> Mansanas o low-fat yogurt.</li>
+          <li><b>Gabi:</b> Tokwa/veggie stir-fry (konting mantika) + ½–1 tasa brown rice.</li>
+          <li><b>Hydration:</b> 8–10 baso ng tubig sa araw.</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- HABITS PAGE -->
+    <section id="habits" class="page">
+      <div class="card">
+        <h2 class="ok">Daily Habits (Mga Dapat Gawin)</h2>
+        <ul>
+          <li><b>Uminom ng tubig</b>: 2–3L/araw maliban kung may restriction mula sa doktor.</li>
+          <li><b>Iwas alak</b> lalo na beer; kung iinom, max 1 drink at hindi araw‑araw.</li>
+          <li><b>Ehersisyo</b>: 30–45 min brisk walk/cardio, 5x linggo + light strength 2–3x.</li>
+          <li><b>Timbang</b>: bawasan ng 5–10% kung sobra; malaking tulong sa triglycerides/uric acid.</li>
+          <li><b>Tulog</b>: 7–8 oras gabi‑gabi; iwas puyat at late snacks.</li>
+          <li><b>BP & Kidney care</b>: iwas sa madalas na painkillers (NSAIDs) at creatine supplements; bantayan ang asin.</li>
+          <li><b>Re-check labs</b>: pagkatapos ng 6–8 linggo ng lifestyle changes o mas maaga kung may sintomas.</li>
+          <li><b>Doktor</b>: kumonsulta kung tuloy ang taas ng creatinine/uric acid o may gout flares.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Goal Tracker</h3>
+        <div class="kpi">
+          <div class="it"><b>Uric Acid</b><span>Target &lt; 7.0</span></div>
+          <div class="it"><b>Triglycerides</b><span>Target &lt; 150</span></div>
+          <div class="it"><b>Total Chol</b><span>Target &lt; 200</span></div>
+          <div class="it"><b>Creatinine</b><span>Sa loob ng lab range</span></div>
+        </div>
+        <p class="note">Small, consistent changes win. Sundin ang gamot kung may reseta.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Thumb-friendly bottom tabs -->
+  <nav class="tabbar" role="tablist" aria-label="Pages">
+    <button class="tabbtn" id="tab-food" role="tab" aria-controls="food" aria-selected="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15c0 2-4 4-9 4s-9-2-9-4" />
+        <path d="M3 10c0 2 4 4 9 4s9-2 9-4" />
+        <path d="M12 2C7 2 3 4 3 6s4 4 9 4 9-2 9-4-4-4-9-4z"/>
+      </svg> FOOD
+    </button>
+    <button class="tabbtn" id="tab-habits" role="tab" aria-controls="habits" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 1v4M4.22 4.22l2.83 2.83M1 12h4M4.22 19.78l2.83-2.83M12 19v4M19.78 19.78l-2.83-2.83M19 12h4M19.78 4.22l-2.83 2.83"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg> HABITS
+    </button>
+  </nav>
+
+
+<script>
+  const pages = {
+    food: document.getElementById('food'),
+    habits: document.getElementById('habits'),
+  };
+  const tFood = document.getElementById('tab-food');
+  const tHab = document.getElementById('tab-habits');
+
+  function activate(which){
+    for (const key in pages){
+      pages[key].classList.toggle('active', key===which);
+    }
+    tFood.setAttribute('aria-selected', which==='food' ? 'true':'false');
+    tHab.setAttribute('aria-selected', which==='habits' ? 'true':'false');
+    // Scroll to top for better UX on mobile
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  tFood.addEventListener('click', ()=>activate('food'));
+  tHab.addEventListener('click', ()=>activate('habits'));
+
+  // Allow hash navigation (shareable)
+  const hash = location.hash.replace('#','');
+  if (hash && pages[hash]) activate(hash);
+</script>
+</body>
+</html>
